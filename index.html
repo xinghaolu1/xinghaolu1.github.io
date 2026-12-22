@@ -16,21 +16,21 @@
 <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <style>
   :root {
-    --edge: clamp(20px, 3.2vw, 56px);
+    --edge: clamp(24px, 4.75vw, 96px);
     --bg: #fbfbfd; --ink: #1d1d1f; --body: #2c2c2e; --dim: #6e6e73; --faint: #d2d2d7; --link: #0066cc;
     --eval: #4A5588; --eff: #4F837D; --cv: #9C7F4A;
-    --name-a: #1d1d1f; --name-b: #3a3a3c; --name-c: #8e8e93; --glow: rgba(0,102,204,.035);
+    --name-a: #1d1d1f; --name-b: #3a3a3c; --name-c: #8e8e93; --glow: rgba(0,102,204,.035); --photo: none;
     --sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
     --serif: "Newsreader", "Iowan Old Style", "Source Serif 4", Georgia, serif;
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) { --bg: #000; --ink: #f5f5f7; --body: #d2d2d7; --dim: #86868b; --faint: #333336; --link: #2997ff;
             --eval: #8E9BD6; --eff: #7FC2B9; --cv: #D3B57E;
-            --name-a: #ffffff; --name-b: #d9d9de; --name-c: #8e8e93; --glow: rgba(255,255,255,.05); }
+            --name-a: #ffffff; --name-b: #d9d9de; --name-c: #8e8e93; --glow: rgba(255,255,255,.05); --photo: brightness(.8) contrast(1.04); }
   }
   :root[data-theme="dark"] { --bg: #000; --ink: #f5f5f7; --body: #d2d2d7; --dim: #86868b; --faint: #333336; --link: #2997ff;
             --eval: #8E9BD6; --eff: #7FC2B9; --cv: #D3B57E;
-            --name-a: #ffffff; --name-b: #d9d9de; --name-c: #8e8e93; --glow: rgba(255,255,255,.05); color-scheme: dark; }
+            --name-a: #ffffff; --name-b: #d9d9de; --name-c: #8e8e93; --glow: rgba(255,255,255,.05); --photo: brightness(.8) contrast(1.04); color-scheme: dark; }
   :root[data-theme="light"] { color-scheme: light; }
   * { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; background: var(--bg); color-scheme: light dark; }
@@ -51,7 +51,7 @@
   .gnav.on { transform: none; }
   .gnav .bar { height: 100%; display: flex; align-items: center; justify-content: space-between; padding: 0 var(--edge); }
   .gnav .mark { color: var(--ink); font-weight: 600; font-size: 15px; white-space: nowrap; }
-  .gnav nav { display: flex; gap: 32px; font-size: 12.5px; white-space: nowrap; }
+  .gnav nav { display: flex; gap: 32px; font-size: 14px; white-space: nowrap; }
   .gnav nav a { color: var(--ink); opacity: .72; transition: opacity .2s; }
   .gnav nav a:hover { opacity: 1; text-decoration: none; }
 
@@ -106,7 +106,7 @@
           -webkit-background-clip: text; background-clip: text; color: transparent; }
   .intro { max-width: 36em; margin: 48px 0 0; font-size: 19px; line-height: 1.65; color: var(--body); }
   .h-photo { grid-column: 9 / 13; margin: 0; justify-self: end; width: 100%; max-width: 400px; }
-  .portrait { display: block; width: 100%; height: auto; border-radius: 4px; }
+  .portrait { display: block; width: 100%; height: auto; border-radius: 4px; filter: var(--photo); transition: filter .25s ease; }
   .cue { position: absolute; bottom: 28px; left: calc(var(--edge) - 8px); width: 36px; height: 36px;
          display: grid; place-items: center; color: var(--dim); opacity: 0; }
   .cue svg { width: 20px; height: 20px; }
