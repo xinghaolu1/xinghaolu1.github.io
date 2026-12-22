@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
-<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>var t='dark';try{t=localStorage.getItem('theme')||'dark'}catch(e){}document.documentElement.dataset.theme=t;</script>
 <style>
   :root {
     --edge: clamp(24px, 4.75vw, 96px);
@@ -562,7 +562,7 @@
   addEventListener('scroll', tick, { passive: true });
   addEventListener('resize', tick);
 
-  // Light / dark switch: follows the system until the reader chooses
+  // Light / dark switch: dark by default, the reader's choice is remembered
   const btn = document.querySelector('.theme');
   const mq = matchMedia('(prefers-color-scheme: dark)');
   const isDark = () => root.dataset.theme === 'dark';
