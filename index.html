@@ -101,7 +101,7 @@
   .hero { position: relative; min-height: 100svh; display: flex; align-items: center; padding: 110px 0 90px; }
   .hero .grid { width: 100%; align-items: end; }
   .h-text { grid-column: 1 / 8; }
-  .name { margin: 0 0 0 -0.04em; font-size: clamp(3.4rem, 8.6vw, 9rem); font-weight: 700; letter-spacing: -0.05em; line-height: .95;
+  .name { margin: 0 0 0 -0.04em; font-size: clamp(3.4rem, 8.6vw, 9rem); font-weight: 700; letter-spacing: -0.05em; line-height: 1.02; padding-bottom: .12em;
           background: linear-gradient(180deg, var(--name-a) 0%, var(--name-b) 55%, var(--name-c) 100%);
           -webkit-background-clip: text; background-clip: text; color: transparent; }
   .intro { max-width: 36em; margin: 48px 0 0; font-size: 19px; line-height: 1.65; color: var(--body); }
@@ -204,7 +204,7 @@
 
   .js .rv { opacity: .3; transform: translateY(8px); transition: opacity .4s cubic-bezier(.2,.7,.2,1), transform .4s cubic-bezier(.2,.7,.2,1); }
   .js .rv.in { opacity: 1; transform: none; }
-  .js .name .ch { display: inline-block; opacity: 0; transform: translateY(.25em); filter: blur(8px);
+  .js .name .ch { display: inline-block; padding-bottom: .14em; margin-bottom: -.14em; opacity: 0; transform: translateY(.25em); filter: blur(8px);
                   background: inherit; -webkit-background-clip: text; background-clip: text; }
   .ready .name .ch { animation: rise .7s cubic-bezier(.2,.7,.2,1) forwards; animation-delay: calc(var(--i) * 30ms + 100ms); }
   @keyframes rise { to { opacity: 1; transform: none; filter: none; } }
