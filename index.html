@@ -92,21 +92,21 @@
   .menu-open .sheet a { opacity: 1; transform: none; transition-delay: calc(var(--k) * 40ms + 60ms); }
   .sheet .small { font-size: 17px; font-weight: 500; color: var(--dim); margin-top: 18px; }
   .menu-open { overflow: hidden; }
-  .hero { position: relative; min-height: 100svh; display: flex; flex-direction: column;
-          align-items: center; justify-content: center; text-align: center; padding: 80px 24px; overflow: hidden; }
-  .cue { position: absolute; bottom: 30px; left: 50%; width: 36px; height: 36px; margin-left: -18px;
+  .hero { position: relative; min-height: 86svh; display: flex; align-items: flex-end; padding: 120px 0 18svh; overflow: hidden; }
+  .hero-in { width: 100%; }
+  .cue { position: absolute; bottom: 30px; left: max(20px, calc((100vw - 1120px) / 2 + 20px)); width: 36px; height: 36px; z-index: 1;
          display: grid; place-items: center; color: var(--dim); opacity: 0; }
   .cue svg { width: 20px; height: 20px; }
   .cue:hover { color: var(--ink); text-decoration: none; }
   .ready .cue { animation: fade .5s ease .9s forwards, bob 2.4s ease-in-out 1.6s infinite; }
   @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(5px); } }
-  .hero::before { content: ""; position: absolute; left: 50%; top: 46%; width: 1400px; height: 1400px;
+  .hero::before { content: ""; position: absolute; left: 18%; top: 60%; width: 1400px; height: 1400px;
                   transform: translate(-50%,-50%); pointer-events: none;
                   background: radial-gradient(closest-side, var(--glow), transparent); }
-  .intro-row { display: grid; grid-template-columns: minmax(0, 1fr) 132px; gap: 32px; align-items: start; }
+  .intro-row { display: grid; grid-template-columns: minmax(0, 1fr) 200px; gap: 48px; align-items: start; }
   .intro-row .intro { margin: 0; }
-  .portrait { width: 132px; height: auto; margin-top: -4px; filter: saturate(.9); }
-  .name { position: relative; margin: 0; font-size: clamp(3.6rem, 12vw, 7.5rem); font-weight: 700;
+  .portrait { width: 200px; height: auto; border-radius: 6px; margin-top: 6px; }
+  .name { position: relative; margin: 0; font-size: clamp(3.4rem, 11vw, 8.5rem); font-weight: 700; margin-left: -0.04em;
           letter-spacing: -0.05em; line-height: 1;
           background: linear-gradient(180deg, var(--name-a) 0%, var(--name-b) 55%, var(--name-c) 100%);
           -webkit-background-clip: text; background-clip: text; color: transparent; }
@@ -209,7 +209,7 @@
     .col, .wide, .read { padding: 0 22px; }
     .gnav nav { display: none; } .gnav .mark { font-size: 15px; } .tools { margin-left: auto; } .menu-btn { display: grid; }
     .intro-row { grid-template-columns: 1fr; gap: 24px; }
-    .portrait { width: 104px; grid-row: 1; margin-top: 0; }
+    .portrait { width: 62%; max-width: 240px; grid-row: 1; margin-top: 0; }
     section { padding-top: 88px; }
     .dirs { grid-template-columns: 1fr; gap: 40px; margin-top: 64px; }
     .about .statement { margin-top: 72px; }
@@ -253,7 +253,7 @@
 
 <div id="home">
 <div class="hero" id="top">
-  <h1 class="name">Xinghao Lu</h1>
+  <div class="wide hero-in"><h1 class="name">Xinghao Lu</h1></div>
   <a class="cue" href="#about" aria-label="Scroll to About"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5l6 6 6-6"/></svg></a>
 </div>
 
@@ -263,7 +263,7 @@
       <h2 id="about" class="rv">About</h2>
       <div class="intro-row rv">
         <p class="intro">I am a first-year M.S. student at <a href="https://keio-csg.github.io/ja/">CSG</a>, <a href="https://www.keio.ac.jp/en/">Keio University</a>, advised by <a href="https://www.elec.keio.ac.jp/people/yoshioka_k/">Prof. Kentaro Yoshioka</a>, and a visiting student at <a href="https://westlake-encode-lab.github.io/index.html">Encode Lab</a>, <a href="https://en.westlake.edu.cn">Westlake University</a>, working with <a href="https://huanwang.tech">Prof. Huan Wang</a>. Before that, I was a visiting student at <a href="https://asc.xmu.edu.cn">ASC Lab</a>, Xiamen University, working with <a href="https://asc.xmu.edu.cn/t/zangyu">Prof. Yu Zang</a> and <a href="https://asc.xmu.edu.cn/t/wangcheng">Prof. Cheng Wang</a>. I received my B.S. in Engineering from <a href="https://www.ucd.ie">University College Dublin</a> in 2025, with a focus on perception for autonomous driving.</p>
-        <img class="portrait" src="assets/portrait-cut.webp" alt="Portrait of Xinghao Lu" width="400" height="465">
+        <img class="portrait" src="assets/portrait-photo.webp" alt="Portrait of Xinghao Lu" width="720" height="900">
       </div>
       <p class="statement">My research asks how intelligent systems come to see the world, how they make sense of it with little, and how we, in turn, might come to understand them.</p>
     </div>
