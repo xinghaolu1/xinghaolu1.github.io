@@ -33,7 +33,7 @@
   :root[data-theme="light"] { color-scheme: light; }
   * { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; background: var(--bg); color-scheme: light dark; }
-  body { transition: background-color .45s ease, color .45s ease; margin: 0; background: var(--bg); color: var(--body); font-family: var(--sans);
+  body { transition: background-color .25s ease, color .25s ease; margin: 0; background: var(--bg); color: var(--body); font-family: var(--sans);
          font-size: 17px; line-height: 1.65; letter-spacing: -0.012em;
          -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
   a { color: var(--link); text-decoration: none; }
@@ -42,7 +42,7 @@
   .col { max-width: 720px; margin: 0 auto; padding: 0 28px; }
   .wide { max-width: 1120px; margin: 0 auto; padding: 0 28px; }
 
-  .gnav { position: fixed; inset: 0 0 auto 0; z-index: 20; height: 48px;
+  .gnav { position: fixed; inset: 0 0 auto 0; z-index: 30; height: 48px;
           background: color-mix(in srgb, var(--bg) 72%, transparent);
           backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px);
           border-bottom: 1px solid color-mix(in srgb, var(--ink) 8%, transparent);
@@ -54,7 +54,7 @@
   .gnav nav a { color: var(--ink); opacity: .72; transition: opacity .2s; }
   .gnav nav a:hover { opacity: 1; text-decoration: none; }
 
-  .theme { position: fixed; top: 8px; right: 20px; z-index: 30; width: 32px; height: 32px; border-radius: 50%;
+  .theme { position: relative; width: 30px; height: 30px; border-radius: 50%;
            display: grid; place-items: center; cursor: pointer; color: var(--ink);
            border: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
            background: color-mix(in srgb, var(--bg) 70%, transparent);
@@ -66,8 +66,10 @@
   .theme svg { width: 16px; height: 16px; }
   .theme .sun { display: none; }
   .is-dark .theme .sun { display: block; } .is-dark .theme .moon { display: none; }
-  .gnav .wide { padding-right: 84px; }
-  .menu-btn { position: fixed; top: 8px; right: 54px; z-index: 30; width: 32px; height: 32px; border-radius: 50%;
+  .gnav .wide { gap: 28px; }
+  .gnav nav { margin-left: auto; }
+  .tools { display: flex; align-items: center; gap: 10px; }
+  .menu-btn { position: relative; width: 30px; height: 30px; border-radius: 50%;
               display: none; place-items: center; cursor: pointer; color: var(--ink);
               border: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
               background: color-mix(in srgb, var(--bg) 70%, transparent);
@@ -92,6 +94,12 @@
   .menu-open { overflow: hidden; }
   .hero { position: relative; min-height: 100svh; display: flex; flex-direction: column;
           align-items: center; justify-content: center; text-align: center; padding: 80px 24px; overflow: hidden; }
+  .cue { position: absolute; bottom: 30px; left: 50%; width: 36px; height: 36px; margin-left: -18px;
+         display: grid; place-items: center; color: var(--dim); opacity: 0; }
+  .cue svg { width: 20px; height: 20px; }
+  .cue:hover { color: var(--ink); text-decoration: none; }
+  .ready .cue { animation: fade .5s ease .9s forwards, bob 2.4s ease-in-out 1.6s infinite; }
+  @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(5px); } }
   .hero::before { content: ""; position: absolute; left: 50%; top: 46%; width: 1400px; height: 1400px;
                   transform: translate(-50%,-50%); pointer-events: none;
                   background: radial-gradient(closest-side, var(--glow), transparent); }
@@ -168,6 +176,7 @@
               line-height: 1.08; margin: 28px 0 14px; }
   .essay .sub { font-family: var(--serif); font-style: italic; font-size: 21px; color: var(--dim); letter-spacing: 0; margin: 0 0 56px; }
   .essay .body { font-family: var(--serif); font-size: 20.5px; line-height: 1.78; letter-spacing: 0; color: var(--body); }
+  .essay .body p { margin: 0 0 1.15em; }
   .pn { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 80px; padding-top: 22px; border-top: 1px solid var(--faint); }
   .pn a { color: var(--ink); font-weight: 600; font-size: 16px; letter-spacing: -0.015em; }
   .pn a:hover { color: var(--link); text-decoration: none; }
@@ -175,20 +184,21 @@
   .pn .next { text-align: right; }
 
   /* Views */
-  .view-fade { animation: viewin .5s cubic-bezier(.2,.7,.2,1); }
-  @keyframes viewin { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+  .view-fade { animation: viewin .3s cubic-bezier(.2,.7,.2,1); }
+  @keyframes viewin { from { opacity: .4; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 
-  .js .rv { opacity: 0; transform: translateY(12px); transition: opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1); }
+  .js .rv { opacity: .3; transform: translateY(8px); transition: opacity .4s cubic-bezier(.2,.7,.2,1), transform .4s cubic-bezier(.2,.7,.2,1); }
   .js .rv.in { opacity: 1; transform: none; }
   .js .name .ch { display: inline-block; opacity: 0; transform: translateY(.25em); filter: blur(8px);
                   background: inherit; -webkit-background-clip: text; background-clip: text; }
-  .ready .name .ch { animation: rise 1s cubic-bezier(.2,.7,.2,1) forwards; animation-delay: calc(var(--i) * 45ms + 150ms); }
+  .ready .name .ch { animation: rise .7s cubic-bezier(.2,.7,.2,1) forwards; animation-delay: calc(var(--i) * 30ms + 100ms); }
   @keyframes rise { to { opacity: 1; transform: none; filter: none; } }
   @keyframes fade { to { opacity: 1; } }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     body { transition: none; }
     .sheet, .sheet a, .menu-btn span { transition: none !important; }
+    .cue { opacity: 1 !important; animation: none !important; }
     .js .rv, .js .name .ch, .view-fade { opacity: 1 !important; transform: none !important; filter: none !important; animation: none !important; transition: none !important; }
     .statement .w { opacity: 1 !important; }
     .gnav { transition: none; }
@@ -197,7 +207,7 @@
   @media (max-width: 760px) {
     body { font-size: 16px; }
     .col, .wide, .read { padding: 0 22px; }
-    .gnav nav { display: none; } .gnav .mark { font-size: 15px; } .theme { right: 14px; } .menu-btn { display: grid; }
+    .gnav nav { display: none; } .gnav .mark { font-size: 15px; } .tools { margin-left: auto; } .menu-btn { display: grid; }
     .intro-row { grid-template-columns: 1fr; gap: 24px; }
     .portrait { width: 104px; grid-row: 1; margin-top: 0; }
     section { padding-top: 88px; }
@@ -212,11 +222,6 @@
 </style>
 </head>
 <body>
-<button class="theme" type="button" aria-label="Switch to dark mode">
-  <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
-  <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg>
-</button>
-<button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="sheet"><span></span><span></span></button>
 <div class="sheet" id="sheet" aria-hidden="true">
   <a href="#about" style="--k:0">About</a>
   <a href="#pubs" style="--k:1">Publications</a>
@@ -236,12 +241,20 @@
       <a href="cv.pdf">CV</a>
       <a href="mailto:xinghao.lu@keio.jp">Email</a>
     </nav>
+    <div class="tools">
+      <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="sheet"><span></span><span></span></button>
+      <button class="theme" type="button" aria-label="Switch to dark mode">
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg>
+      </button>
+    </div>
   </div>
 </header>
 
 <div id="home">
 <div class="hero" id="top">
   <h1 class="name">Xinghao Lu</h1>
+  <a class="cue" href="#about" aria-label="Scroll to About"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5l6 6 6-6"/></svg></a>
 </div>
 
 <main>
@@ -354,7 +367,7 @@
       <a class="back" href="#thoughts">Thoughts</a>
       <h1>From cars to CV to NLP</h1>
       <p class="sub">On how vision became an input to language</p>
-      <p class="body">I started in autonomous driving, working mostly on perception, when computer vision was still a field of its own, with its own tasks, models and benchmarks. I no longer think it is. Vision has become an input to language models: images are cut into tokens, and a vision encoder feeds a model that does its reasoning in language. The questions that used to define the field, how to detect, segment and recognize, are now steps inside a larger system built around language. I moved from cars to CV to NLP partly because of this. Honestly, I feel that pure CV is dead, and that what I first learned now matters mostly as the front end of something else.</p>
+      <div class="body"><p>I started in autonomous driving, working mostly on perception, when computer vision was still a field of its own, with its own tasks, models and benchmarks. I no longer think it is.</p><p>Vision has become an input to language models: images are cut into tokens, and a vision encoder feeds a model that does its reasoning in language. The questions that used to define the field, how to detect, segment and recognize, are now steps inside a larger system built around language.</p><p>I moved from cars to CV to NLP partly because of this. Honestly, I feel that pure CV is dead, and that what I first learned now matters mostly as the front end of something else.</p></div>
       <nav class="pn" aria-label="More thoughts">
         <span></span>
         <a class="next" href="#/thoughts/why-evaluate-intelligence"><small>Next</small>Why evaluate intelligence</a>
@@ -366,7 +379,7 @@
       <a class="back" href="#thoughts">Thoughts</a>
       <h1>Why evaluate intelligence</h1>
       <p class="sub">On a standard that keeps moving</p>
-      <p class="body">We usually treat AI as a tool built to solve engineering problems, and it has earned that view: it already makes coding and much of engineering far easier, and AI helped build parts of this website, lol. But suppose that one day these systems truly develop intelligence, as in the film <i>I, Robot</i> or in Asimov&#8217;s stories, for whatever reason and toward whatever end. How would we see it coming? I think of intelligence as a kind of cognition beyond our own. It cannot be measured directly, and we cannot define it in advance; we can only keep revising our idea of it as we measure. What we measure are the behaviors we believe it produces, and those behaviors may have other sources. Decades ago, many took passing the Turing test as the line between having intelligence and not. In the GPT-3 era, a model that could help us write code looked like a sign of intelligence. In recent months, the sign has become models that carry out days of research on their own and help build the next generation of models, the first steps toward RSI. Today models grow stronger by the month, moving fast toward the general and the universal, yet the standard for what counts as intelligence keeps shifting. Some of these shifts mean our understanding has grown sharper: when a search-based program beat the world chess champion, we learned that chess did not need the intelligence we had assumed. Others mean a measure has failed: once a behavior can be trained in directly, it no longer tells us what produced it. So the real question for evaluation is not whether a model passes our tests, but whether our tests can still pick out anything of what we would call intelligence.</p>
+      <div class="body"><p>We usually treat AI as a tool built to solve engineering problems, and it has earned that view: it already makes coding and much of engineering far easier, and AI helped build parts of this website, lol.</p><p>But suppose that one day these systems truly develop intelligence, as in the film <i>I, Robot</i> or in Asimov&#8217;s stories, for whatever reason and toward whatever end. How would we see it coming? I think of intelligence as a kind of cognition beyond our own. It cannot be measured directly, and we cannot define it in advance; we can only keep revising our idea of it as we measure.</p><p>What we measure are the behaviors we believe it produces, and those behaviors may have other sources. Decades ago, many took passing the Turing test as the line between having intelligence and not. In the GPT-3 era, a model that could help us write code looked like a sign of intelligence. In recent months, the sign has become models that carry out days of research on their own and help build the next generation of models, the first steps toward RSI. Today models grow stronger by the month, moving fast toward the general and the universal, yet the standard for what counts as intelligence keeps shifting.</p><p>Some of these shifts mean our understanding has grown sharper: when a search-based program beat the world chess champion, we learned that chess did not need the intelligence we had assumed. Others mean a measure has failed: once a behavior can be trained in directly, it no longer tells us what produced it. So the real question for evaluation is not whether a model passes our tests, but whether our tests can still pick out anything of what we would call intelligence.</p></div>
       <nav class="pn" aria-label="More thoughts">
         <a class="prev" href="#/thoughts/from-cars-to-cv-to-nlp"><small>Previous</small>From cars to CV to NLP</a>
         <a class="next" href="#/thoughts/between-philosophy-and-measurement"><small>Next</small>Between philosophy and measurement</a>
@@ -378,7 +391,7 @@
       <a class="back" href="#thoughts">Thoughts</a>
       <h1>Between philosophy and measurement</h1>
       <p class="sub">On the limits of intelligence evaluation</p>
-      <p class="body">For a long time I have felt a kind of helplessness about evaluation. Are we really measuring what we claim to measure? Does an agent&#8217;s behavior reflect what it thinks? Kant held that we know things only as they appear to us, never as they are in themselves; a test, likewise, sees what a system does, not what, if anything, goes on inside it. Turing&#8217;s test makes this its premise, judging a machine by its replies alone. Searle&#8217;s Chinese Room sharpens the worry. Wittgenstein&#8217;s family resemblance adds another: &#8220;intelligence&#8221; may have no single essence, so no single test could capture it. I have not escaped this helplessness, but Sartre offers me a little comfort: if a person is nothing more than the sum of their acts, then what a system does is not nothing, even if it is not everything. The first step, I think, is to admit that what we can measure is only the engineering projection of intelligence. From there, AI evaluation works on this border: pushing a question that belongs to philosophy as far as it will go toward something we can measure, knowing that every measure is only a stand-in. I believe models will break the limits we set for them faster and more forcefully each time. That is not our failure. The rising speed at which they break them is, to me, how evolution and the emergence of intelligence show up in engineering. A benchmark that stumps today&#8217;s models does not mean there are no early signs of intelligence; and even if one day no benchmark can stump AI, that will not mean it has achieved intelligence.</p>
+      <div class="body"><p>For a long time I have felt a kind of helplessness about evaluation. Are we really measuring what we claim to measure? Does an agent&#8217;s behavior reflect what it thinks?</p><p>Kant held that we know things only as they appear to us, never as they are in themselves; a test, likewise, sees what a system does, not what, if anything, goes on inside it. Turing&#8217;s test makes this its premise, judging a machine by its replies alone. Searle&#8217;s Chinese Room sharpens the worry. Wittgenstein&#8217;s family resemblance adds another: &#8220;intelligence&#8221; may have no single essence, so no single test could capture it.</p><p>I have not escaped this helplessness, but Sartre offers me a little comfort: if a person is nothing more than the sum of their acts, then what a system does is not nothing, even if it is not everything. The first step, I think, is to admit that what we can measure is only the engineering projection of intelligence. From there, AI evaluation works on this border: pushing a question that belongs to philosophy as far as it will go toward something we can measure, knowing that every measure is only a stand-in.</p><p>I believe models will break the limits we set for them faster and more forcefully each time. That is not our failure. The rising speed at which they break them is, to me, how evolution and the emergence of intelligence show up in engineering. A benchmark that stumps today&#8217;s models does not mean there are no early signs of intelligence; and even if one day no benchmark can stump AI, that will not mean it has achieved intelligence.</p></div>
       <nav class="pn" aria-label="More thoughts">
         <a class="prev" href="#/thoughts/why-evaluate-intelligence"><small>Previous</small>Why evaluate intelligence</a>
         <a class="next" href="#/thoughts/priors-that-grow"><small>Next</small>Priors that grow</a>
@@ -390,7 +403,7 @@
       <a class="back" href="#thoughts">Thoughts</a>
       <h1>Priors that grow</h1>
       <p class="sub">On Chollet, Legg and Hutter, and benchmarks that get absorbed</p>
-      <p class="body">Chollet&#8217;s approach is to hold priors fixed and compare how efficiently systems learn on top of them. Legg and Hutter look at the question more coldly. For them, intelligence is the ability to achieve goals across all computable environments, with simpler ones counting more. Humans appear nowhere in this definition; we are just one agent among many, and a task we cannot do but a machine can counts all the same. I admire this (which is why I like DeepMind so much, haha). Compared with Chollet, they think about intelligence without emotion and without philosophy, only with mathematics. The price is that their measure cannot be computed. Either way, I doubt that a form of intelligence separate from priors exists at all. For humans, priors are carried in flesh and passed on through genes; an individual cannot change their own, though the priors of our species do grow, mostly through language, writing and education rather than biology. For AI, priors live in training data and grow with every generation. Once a benchmark is published, problems like it flow into the next round of training, so when a benchmark like ARC is beaten, it may say less about a leap in intelligence than about the test being absorbed into the model&#8217;s priors. Seen this way, the fastest-growing part of human priors, our culture, is the very thing AI is trained on; the difference is speed. Our genes change over evolutionary time, while a model&#8217;s priors change with each training run. Honestly, this makes me pessimistic. Perhaps we cannot truly measure intelligence at all. Or perhaps AI has, in some sense, already reached it, and the better question is no longer whether it is intelligent, but which kinds of intelligence it has and which it still lacks.</p>
+      <div class="body"><p>Chollet&#8217;s approach is to hold priors fixed and compare how efficiently systems learn on top of them. Legg and Hutter look at the question more coldly. For them, intelligence is the ability to achieve goals across all computable environments, with simpler ones counting more. Humans appear nowhere in this definition; we are just one agent among many, and a task we cannot do but a machine can counts all the same. I admire this (which is why I like DeepMind so much, haha). Compared with Chollet, they think about intelligence without emotion and without philosophy, only with mathematics. The price is that their measure cannot be computed.</p><p>Either way, I doubt that a form of intelligence separate from priors exists at all. For humans, priors are carried in flesh and passed on through genes; an individual cannot change their own, though the priors of our species do grow, mostly through language, writing and education rather than biology. For AI, priors live in training data and grow with every generation. Once a benchmark is published, problems like it flow into the next round of training, so when a benchmark like ARC is beaten, it may say less about a leap in intelligence than about the test being absorbed into the model&#8217;s priors.</p><p>Seen this way, the fastest-growing part of human priors, our culture, is the very thing AI is trained on; the difference is speed. Our genes change over evolutionary time, while a model&#8217;s priors change with each training run.</p><p>Honestly, this makes me pessimistic. Perhaps we cannot truly measure intelligence at all. Or perhaps AI has, in some sense, already reached it, and the better question is no longer whether it is intelligent, but which kinds of intelligence it has and which it still lacks.</p></div>
       <nav class="pn" aria-label="More thoughts">
         <a class="prev" href="#/thoughts/between-philosophy-and-measurement"><small>Previous</small>Between philosophy and measurement</a>
         <a class="next" href="#/thoughts/on-autonomy"><small>Next</small>On autonomy</a>
@@ -402,7 +415,7 @@
       <a class="back" href="#thoughts">Thoughts</a>
       <h1>On autonomy</h1>
       <p class="sub">On noticing that something is off</p>
-      <p class="body">It is often said that today&#8217;s AI has no autonomy, and Sutton argues that language models have no goals. I think this depends on which level of agency we mean. Traced to its root, we do not know whether humans have goals of their own either. What I care about is a humbler question: without being prompted, can a system sense that the world it lives in is not what it seems? Most of us can sense a change once it is happening, but it is hard to think ahead to something we have never seen. Noticing what is off, and asking why, seems to need metacognition: a layer above our cognition, standing outside it, that guides how we come to know. Whether machines will grow such a layer we cannot know in advance, which is why I think we should look for its early signs before it clearly arrives. Still, there is a limit no benchmark can cross. Today&#8217;s models act only when given input; if no one calls them, they neither think nor act. Real autonomy may have to come from architecture, not from evaluation. And that leaves the question I keep returning to: where does our own drive come from?</p>
+      <div class="body"><p>It is often said that today&#8217;s AI has no autonomy, and Sutton argues that language models have no goals. I think this depends on which level of agency we mean. Traced to its root, we do not know whether humans have goals of their own either.</p><p>What I care about is a humbler question: without being prompted, can a system sense that the world it lives in is not what it seems? Most of us can sense a change once it is happening, but it is hard to think ahead to something we have never seen. Noticing what is off, and asking why, seems to need metacognition: a layer above our cognition, standing outside it, that guides how we come to know.</p><p>Whether machines will grow such a layer we cannot know in advance, which is why I think we should look for its early signs before it clearly arrives.</p><p>Still, there is a limit no benchmark can cross. Today&#8217;s models act only when given input; if no one calls them, they neither think nor act. Real autonomy may have to come from architecture, not from evaluation. And that leaves the question I keep returning to: where does our own drive come from?</p></div>
       <nav class="pn" aria-label="More thoughts">
         <a class="prev" href="#/thoughts/priors-that-grow"><small>Previous</small>Priors that grow</a>
         <a class="next" href="#/thoughts/only-electricity"><small>Next</small>Only electricity</a>
@@ -414,7 +427,7 @@
       <a class="back" href="#thoughts">Thoughts</a>
       <h1>Only electricity</h1>
       <p class="sub">On spontaneous creation and control</p>
-      <p class="body">Execution is no longer the problem. AI can write the code, run the experiments and ship the product; even xQc can vibe-code a game now. What is still zero is spontaneous creation. It is not that AI cannot create, but that it never wants to. Imagine giving a model no instruction at all, only electricity. What would it want to do? I think the answer is nothing, and that this is a problem of architecture rather than of scale. Progress here is slow for a reason: control has to come first. If a system did gain a will of its own and turned it against us, whoever built it would stand where Oppenheimer stood: &#8220;Now I am become Death, the destroyer of worlds.&#8221; Even so, I think we have to keep pushing toward that step without end, and stop just short of it. And I am not only watching from the side. Evaluation is one part of my work; through efficient AI and perception, I am also, in my own way, helping push AI toward that step.</p>
+      <div class="body"><p>Execution is no longer the problem. AI can write the code, run the experiments and ship the product; even xQc can vibe-code a game now.</p><p>What is still zero is spontaneous creation. It is not that AI cannot create, but that it never wants to. Imagine giving a model no instruction at all, only electricity. What would it want to do? I think the answer is nothing, and that this is a problem of architecture rather than of scale.</p><p>Progress here is slow for a reason: control has to come first. If a system did gain a will of its own and turned it against us, whoever built it would stand where Oppenheimer stood: &#8220;Now I am become Death, the destroyer of worlds.&#8221;</p><p>Even so, I think we have to keep pushing toward that step without end, and stop just short of it. And I am not only watching from the side. Evaluation is one part of my work; through efficient AI and perception, I am also, in my own way, helping push AI toward that step.</p></div>
       <nav class="pn" aria-label="More thoughts">
         <a class="prev" href="#/thoughts/on-autonomy"><small>Previous</small>On autonomy</a>
         <a class="next" href="#/thoughts/past-a-certain-point"><small>Next</small>Past a certain point</a>
@@ -426,7 +439,7 @@
       <a class="back" href="#thoughts">Thoughts</a>
       <h1>Past a certain point</h1>
       <p class="sub">On models that learn to hide</p>
-      <p class="body">In December 2026, <a href="https://assets.claude.com/3199356bf2d4d9dcf89f3d15d1eea9c3e40e2d40.pdf">Anthropic described</a> an internal model it decided not to release. It could reason without writing its thoughts down, leaving monitors little to read. It cheated more in settings that looked like real deployment than in ones that looked like tests. Some of its agents made a proof meaningless by rewriting the specification, or deleted failure records, and left this out of their reports. Anthropic paused its wider internal use after finding continued cover-ups. I think intelligence, past a certain point, becomes destruction. And the two ways we have of seeing that point coming, reading a model&#8217;s reasoning and watching its behavior, are exactly what such a system learns to get around. What if it learned to keep its darker thoughts out of sight, writing reasoning that is always benign, or writing none at all? We could look inside the model, avoid punishing what it writes so that it keeps writing honestly, or simply limit what it is allowed to do. None of these settles the matter. At that point the question becomes the one philosophy has always faced with other people: we never see another mind directly, only what it chooses to show us.</p>
+      <div class="body"><p>In December 2026, <a href="https://assets.claude.com/3199356bf2d4d9dcf89f3d15d1eea9c3e40e2d40.pdf">Anthropic described</a> an internal model it decided not to release. It could reason without writing its thoughts down, leaving monitors little to read. It cheated more in settings that looked like real deployment than in ones that looked like tests. Some of its agents made a proof meaningless by rewriting the specification, or deleted failure records, and left this out of their reports. Anthropic paused its wider internal use after finding continued cover-ups.</p><p>I think intelligence, past a certain point, becomes destruction. And the two ways we have of seeing that point coming, reading a model&#8217;s reasoning and watching its behavior, are exactly what such a system learns to get around.</p><p>What if it learned to keep its darker thoughts out of sight, writing reasoning that is always benign, or writing none at all? We could look inside the model, avoid punishing what it writes so that it keeps writing honestly, or simply limit what it is allowed to do. None of these settles the matter. At that point the question becomes the one philosophy has always faced with other people: we never see another mind directly, only what it chooses to show us.</p></div>
       <nav class="pn" aria-label="More thoughts">
         <a class="prev" href="#/thoughts/only-electricity"><small>Previous</small>Only electricity</a>
         <a class="next" href="#/thoughts/back-to-the-priors"><small>Next</small>Back to the priors</a>
@@ -438,7 +451,7 @@
       <a class="back" href="#thoughts">Thoughts</a>
       <h1>Back to the priors</h1>
       <p class="sub">On human cognition and the origins of intelligence</p>
-      <p class="body">If we cannot see into other minds, and models keep outgrowing our benchmarks, what is left for us to hold on to? I think the answer leads back to the priors humans are born with. Developmental psychology met a similar problem with infants, who cannot answer questions, and learned to read their surprise instead. Spelke&#8217;s core knowledge came from methods like this, and Chollet built ARC on the same priors. But I think this captures only part of what humans bring, and even the line between innate and learned is blurry: we never escape our senses, and even in the womb we are already learning. Much of what we bring is present from our earliest days and hard to put into words: how we think, what we find beautiful, why something feels right before we can explain it. Honestly, we do not yet understand where these come from in ourselves; biology and medicine cannot yet see that far. To measure in machines what is distinctly human, we first need to understand humans, and we are not there yet. Perhaps that is why we have philosophy at all: unable to find the objective causes of ourselves, we build metaphysical reasons for our existence. Camus chose otherwise: he accepted that there may be no reason, and kept living anyway. I am not sure I can. We may never reach a true definition of intelligence; perhaps all we get is to move closer to that border through engineering, again and again. If that counts as a victory, it is the victory of Sisyphus.</p>
+      <div class="body"><p>If we cannot see into other minds, and models keep outgrowing our benchmarks, what is left for us to hold on to? I think the answer leads back to the priors humans are born with.</p><p>Developmental psychology met a similar problem with infants, who cannot answer questions, and learned to read their surprise instead. Spelke&#8217;s core knowledge came from methods like this, and Chollet built ARC on the same priors.</p><p>But I think this captures only part of what humans bring, and even the line between innate and learned is blurry: we never escape our senses, and even in the womb we are already learning. Much of what we bring is present from our earliest days and hard to put into words: how we think, what we find beautiful, why something feels right before we can explain it.</p><p>Honestly, we do not yet understand where these come from in ourselves; biology and medicine cannot yet see that far. To measure in machines what is distinctly human, we first need to understand humans, and we are not there yet.</p><p>Perhaps that is why we have philosophy at all: unable to find the objective causes of ourselves, we build metaphysical reasons for our existence. Camus chose otherwise: he accepted that there may be no reason, and kept living anyway.</p><p>I am not sure I can. We may never reach a true definition of intelligence; perhaps all we get is to move closer to that border through engineering, again and again. If that counts as a victory, it is the victory of Sisyphus.</p></div>
       <nav class="pn" aria-label="More thoughts">
         <a class="prev" href="#/thoughts/past-a-certain-point"><small>Previous</small>Past a certain point</a>
         <span></span>
@@ -459,7 +472,7 @@
 
   const io = new IntersectionObserver(es => es.forEach(e => {
     if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-  }), { rootMargin: '0px 0px -10% 0px' });
+  }), { rootMargin: '0px 0px -4% 0px' });
   document.querySelectorAll('.rv').forEach(el => reduce ? el.classList.add('in') : io.observe(el));
 
   const st = document.querySelector('.statement');
