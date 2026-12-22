@@ -93,59 +93,64 @@
   .menu-open .sheet a { opacity: 1; transform: none; transition-delay: calc(var(--k) * 40ms + 60ms); }
   .sheet .small { font-size: 17px; font-weight: 500; color: var(--dim); margin-top: 18px; }
   .menu-open { overflow: hidden; }
-  .hero { position: relative; min-height: 86svh; display: flex; align-items: flex-end; padding: 120px 0 18svh; overflow: hidden; }
-  .hero-in { width: 100%; padding: 0 var(--edge); }
-  .cue { position: absolute; bottom: 30px; left: calc(var(--edge) - 8px); width: 36px; height: 36px; z-index: 1;
+  /* Editorial grid: one 12-column grid shared by every section, edge to edge */
+  .grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 32px;
+          padding: 0 var(--edge); max-width: 1600px; margin: 0 auto; }
+
+  /* Hero = introduction */
+  .hero { position: relative; min-height: 100svh; display: flex; align-items: center; padding: 110px 0 90px; }
+  .hero .grid { width: 100%; align-items: end; }
+  .h-text { grid-column: 1 / 8; }
+  .name { margin: 0 0 0 -0.04em; font-size: clamp(3.4rem, 8.6vw, 9rem); font-weight: 700; letter-spacing: -0.05em; line-height: .95;
+          background: linear-gradient(180deg, var(--name-a) 0%, var(--name-b) 55%, var(--name-c) 100%);
+          -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .intro { max-width: 36em; margin: 48px 0 0; font-size: 19px; line-height: 1.65; color: var(--body); }
+  .h-photo { grid-column: 9 / 13; margin: 0; justify-self: end; width: 100%; max-width: 400px; }
+  .portrait { display: block; width: 100%; height: auto; border-radius: 4px; }
+  .cue { position: absolute; bottom: 28px; left: calc(var(--edge) - 8px); width: 36px; height: 36px;
          display: grid; place-items: center; color: var(--dim); opacity: 0; }
   .cue svg { width: 20px; height: 20px; }
   .cue:hover { color: var(--ink); text-decoration: none; }
   .ready .cue { animation: fade .5s ease .9s forwards, bob 2.4s ease-in-out 1.6s infinite; }
   @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(5px); } }
-  .hero::before { content: ""; position: absolute; left: 18%; top: 60%; width: 1400px; height: 1400px;
-                  transform: translate(-50%,-50%); pointer-events: none;
-                  background: radial-gradient(closest-side, var(--glow), transparent); }
-  .intro-row { display: grid; grid-template-columns: minmax(0, 1fr) 200px; gap: 48px; align-items: start; }
-  .intro-row .intro { margin: 0; }
-  .portrait { width: 200px; height: auto; border-radius: 6px; margin-top: 6px; }
-  .name { position: relative; margin: 0; font-size: clamp(3.4rem, 11vw, 8.5rem); font-weight: 700; margin-left: -0.04em;
-          letter-spacing: -0.05em; line-height: 1;
-          background: linear-gradient(180deg, var(--name-a) 0%, var(--name-b) 55%, var(--name-c) 100%);
-          -webkit-background-clip: text; background-clip: text; color: transparent; }
 
-  section { padding: 120px 0 0; }
-  h2 { color: var(--ink); font-size: clamp(2.2rem, 5vw, 2.75rem); font-weight: 700; letter-spacing: -0.035em;
-       line-height: 1.08; margin: 0 0 40px; }
-  h2[id] { scroll-margin-top: 80px; }
-  p { margin: 0 0 18px; }
-  .about .intro { font-size: 18px; }
-  .about .statement { color: var(--ink); font-size: clamp(1.8rem, 4.2vw, 2.6rem); font-weight: 600;
-                      letter-spacing: -0.032em; line-height: 1.2; margin: 110px 0 0; }
+  section { padding: 140px 0 0; }
+  .research { padding-top: 120px; }
+  .statement { grid-column: 1 / 11; color: var(--ink); font-size: clamp(2rem, 4.4vw, 4rem); font-weight: 600;
+               letter-spacing: -0.035em; line-height: 1.12; margin: 0; }
   .statement .w { opacity: .18; transition: opacity .25s linear; }
   .statement .w.lit { opacity: 1; }
-
-  .dirs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 56px; margin-top: 90px; }
-  .dir h3 { color: var(--ink); font-size: 21px; font-weight: 600; letter-spacing: -0.02em; margin: 0 0 12px;
+  .dirs { margin-top: 100px; row-gap: 40px; }
+  .dir { grid-column: span 4; }
+  .dir h3 { color: var(--ink); font-size: 22px; font-weight: 600; letter-spacing: -0.02em; margin: 0 0 12px;
             display: flex; align-items: center; gap: 12px; }
   .dir h3 i { width: 7px; height: 7px; border-radius: 50%; flex: none; }
   .dir[data-k="eval"] h3 i { background: var(--eval); }
   .dir[data-k="eff"] h3 i { background: var(--eff); }
   .dir[data-k="cv"] h3 i { background: var(--cv); }
-  .dir p { color: var(--dim); font-size: 16px; line-height: 1.6; margin: 0; }
+  .dir p { color: var(--dim); font-size: 16.5px; line-height: 1.6; margin: 0; max-width: 30em; }
+
+  /* Sections: heading on the left, content on the right */
+  .split h2 { grid-column: 1 / 4; align-self: start; position: sticky; top: 84px; margin: 0;
+              color: var(--ink); font-size: clamp(1.6rem, 2.4vw, 2.2rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; }
+  .split h2[id] { scroll-margin-top: 84px; }
+  .split .content { grid-column: 4 / 11; }
 
   .pub { padding: 0 0 0 20px; margin: 0 0 34px; border-left: 1.5px solid var(--faint); }
   .pub[data-u="1"] { border-left-color: var(--eval); }
   .pub[data-u="2"] { border-left-color: var(--eff); }
   .pub[data-u="3"] { border-left-color: var(--cv); }
-  .pub .title { display: block; color: var(--ink); font-size: 18.5px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.35; margin-bottom: 6px; }
+  .pub .title { display: block; color: var(--ink); font-size: 19px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.35; margin-bottom: 6px; }
   .pub .authors { display: block; color: var(--dim); font-size: 15px; }
   .pub .me { color: var(--ink); font-weight: 500; }
   .pub .venue { display: block; color: var(--dim); font-size: 15px; margin-top: 2px; }
 
-  .now { margin: 0 0 60px; }
+  .now { margin: 0 0 56px; }
+  .now:last-child { margin-bottom: 0; }
   .now .where { color: var(--dim); font-size: 13px; letter-spacing: 0; margin: 0 0 8px; }
-  .now h3 { color: var(--ink); font-size: clamp(1.4rem, 3vw, 1.75rem); font-weight: 600; letter-spacing: -0.028em; line-height: 1.22; margin: 0 0 16px; }
+  .now h3 { color: var(--ink); font-size: clamp(1.35rem, 2.2vw, 1.7rem); font-weight: 600; letter-spacing: -0.028em; line-height: 1.22; margin: 0 0 16px; }
   .now h3 b { font-weight: 600; } .now h3 span { color: var(--dim); font-weight: 500; }
-  .now > p:last-child { font-family: var(--serif); font-size: 19px; line-height: 1.7; letter-spacing: 0; }
+  .now > p:last-child { font-family: var(--serif); font-size: 19px; line-height: 1.7; letter-spacing: 0; margin: 0; }
 
   .plain { list-style: none; padding: 0; margin: 0; }
   .plain li { display: grid; grid-template-columns: 1fr auto; gap: 18px; align-items: baseline;
@@ -165,8 +170,8 @@
   .toc a:hover .tt { color: var(--link); }
   .coda { color: var(--dim); font-family: var(--serif); font-style: italic; font-size: 17px; letter-spacing: 0; margin: 40px 0 0; }
 
-  footer { padding: 120px 0 48px; color: var(--dim); font-size: 12px; }
-  footer .col { border-top: 1px solid var(--faint); padding-top: 18px; }
+  footer { padding: 140px 0 48px; color: var(--dim); font-size: 12px; }
+  footer p { grid-column: 1 / -1; margin: 0; border-top: 1px solid var(--faint); padding-top: 18px; }
 
   /* Essay pages */
   .essay { min-height: 100svh; padding: 120px 0 100px; }
@@ -205,16 +210,24 @@
     .gnav { transition: none; }
   }
 
+  @media (max-width: 960px) {
+    .grid { grid-template-columns: 1fr; column-gap: 0; }
+    .h-text, .h-photo, .statement, .dir, .split h2, .split .content { grid-column: 1 / -1; }
+    .hero { min-height: auto; padding: 108px 0 80px; }
+    .h-photo { justify-self: start; max-width: 260px; margin-top: 40px; grid-row: 2; }
+    .h-text { display: contents; } .name { grid-row: 1; } .intro { grid-row: 3; }
+    .split h2 { position: static; margin-bottom: 32px; }
+    .dirs { margin-top: 64px; }
+    .cue { display: none; }
+  }
   @media (max-width: 760px) {
     body { font-size: 16px; }
-    .col, .wide, .read { padding: 0 22px; }
     :root { --edge: 22px; }
+    .read { padding: 0 22px; }
     .gnav nav { display: none; } .gnav .mark { font-size: 15px; } .tools { margin-left: auto; } .menu-btn { display: grid; }
-    .intro-row { grid-template-columns: 1fr; gap: 24px; }
-    .portrait { width: 62%; max-width: 240px; grid-row: 1; margin-top: 0; }
-    section { padding-top: 88px; }
-    .dirs { grid-template-columns: 1fr; gap: 40px; margin-top: 64px; }
-    .about .statement { margin-top: 72px; }
+    section { padding-top: 96px; }
+    .intro { font-size: 17px; margin-top: 32px; }
+    .h-photo { max-width: 62%; }
     .toc a { grid-template-columns: 1fr; gap: 4px; padding: 18px 0; }
     .essay { padding-top: 96px; }
     .essay .body { font-size: 18.5px; }
@@ -225,7 +238,7 @@
 </head>
 <body>
 <div class="sheet" id="sheet" aria-hidden="true">
-  <a href="#about" style="--k:0">About</a>
+  <a href="#top" style="--k:0">About</a>
   <a href="#pubs" style="--k:1">Publications</a>
   <a href="#now" style="--k:2">Working on now</a>
   <a href="#awards" style="--k:3">Awards</a>
@@ -254,23 +267,23 @@
 </header>
 
 <div id="home">
-<div class="hero" id="top">
-  <div class="hero-in"><h1 class="name">Xinghao Lu</h1></div>
-  <a class="cue" href="#about" aria-label="Scroll to About"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5l6 6 6-6"/></svg></a>
-</div>
+<section class="hero" id="top" aria-label="About">
+  <div class="grid">
+    <div class="h-text">
+      <h1 class="name">Xinghao Lu</h1>
+      <p class="intro">I am a first-year M.S. student at <a href="https://keio-csg.github.io/ja/">CSG</a>, <a href="https://www.keio.ac.jp/en/">Keio University</a>, advised by <a href="https://www.elec.keio.ac.jp/people/yoshioka_k/">Prof. Kentaro Yoshioka</a>, and a visiting student at <a href="https://westlake-encode-lab.github.io/index.html">Encode Lab</a>, <a href="https://en.westlake.edu.cn">Westlake University</a>, working with <a href="https://huanwang.tech">Prof. Huan Wang</a>. Before that, I was a visiting student at <a href="https://asc.xmu.edu.cn">ASC Lab</a>, Xiamen University, working with <a href="https://asc.xmu.edu.cn/t/zangyu">Prof. Yu Zang</a> and <a href="https://asc.xmu.edu.cn/t/wangcheng">Prof. Cheng Wang</a>. I received my B.S. in Engineering from <a href="https://www.ucd.ie">University College Dublin</a> in 2025, with a focus on perception for autonomous driving.</p>
+    </div>
+    <figure class="h-photo"><img class="portrait" src="assets/portrait-photo.webp" alt="Portrait of Xinghao Lu" width="720" height="900"></figure>
+  </div>
+  <a class="cue" href="#research" aria-label="Scroll down"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5l6 6 6-6"/></svg></a>
+</section>
 
 <main>
-  <section class="about" aria-labelledby="about">
-    <div class="col">
-      <h2 id="about" class="rv">About</h2>
-      <div class="intro-row rv">
-        <p class="intro">I am a first-year M.S. student at <a href="https://keio-csg.github.io/ja/">CSG</a>, <a href="https://www.keio.ac.jp/en/">Keio University</a>, advised by <a href="https://www.elec.keio.ac.jp/people/yoshioka_k/">Prof. Kentaro Yoshioka</a>, and a visiting student at <a href="https://westlake-encode-lab.github.io/index.html">Encode Lab</a>, <a href="https://en.westlake.edu.cn">Westlake University</a>, working with <a href="https://huanwang.tech">Prof. Huan Wang</a>. Before that, I was a visiting student at <a href="https://asc.xmu.edu.cn">ASC Lab</a>, Xiamen University, working with <a href="https://asc.xmu.edu.cn/t/zangyu">Prof. Yu Zang</a> and <a href="https://asc.xmu.edu.cn/t/wangcheng">Prof. Cheng Wang</a>. I received my B.S. in Engineering from <a href="https://www.ucd.ie">University College Dublin</a> in 2025, with a focus on perception for autonomous driving.</p>
-        <img class="portrait" src="assets/portrait-photo.webp" alt="Portrait of Xinghao Lu" width="720" height="900">
-      </div>
+  <section class="research" id="research" aria-label="Research">
+    <div class="grid">
       <p class="statement">My research asks how intelligent systems come to see the world, how they make sense of it with little, and how we, in turn, might come to understand them.</p>
     </div>
-    <div class="wide">
-      <div class="dirs">
+    <div class="grid dirs">
         <div class="dir rv" data-k="eval">
           <h3><i></i>AI evaluation</h3>
           <p>What can a model actually do, and how do we know? I design evaluations that look past final scores to how models learn, reason and adapt in settings they have not seen.</p>
@@ -283,13 +296,13 @@
           <h3><i></i>Computer vision</h3>
           <p>Understanding 3D scenes from LiDAR: point-cloud segmentation and detection, and full-waveform LiDAR, which keeps faint echoes other sensors discard.</p>
         </div>
-      </div>
     </div>
   </section>
 
-  <section aria-labelledby="pubs">
-    <div class="col">
-      <h2 id="pubs" class="rv">Publications</h2>
+  <section class="split" aria-labelledby="pubs">
+    <div class="grid">
+      <h2 id="pubs">Publications</h2>
+      <div class="content">
       <div class="pub rv" data-u="1">
       <span class="title">TransVerse: A Benchmark for Continual Learning and Intelligence Transfer Across the Multiverse</span>
       <span class="authors"><span class="me">Xinghao Lu</span>, Ruixuan Yang, Huan Wang</span>
@@ -312,12 +325,14 @@
       <span class="venue">International Journal of Applied Earth Observation and Geoinformation, vol. 135, 2024.
         <a href="https://doi.org/10.1016/j.jag.2024.104255">Paper</a>, <a href="https://github.com/Matrix-ASC/DeLA_v2">Code</a></span>
       </div>
+      </div>
     </div>
   </section>
 
-  <section aria-labelledby="now">
-    <div class="col">
-      <h2 id="now" class="rv">Working on now</h2>
+  <section class="split" aria-labelledby="now">
+    <div class="grid">
+      <h2 id="now">Working on now</h2>
+      <div class="content">
       <div class="now rv">
         <p class="where">Westlake University</p>
         <h3><b>Awaken</b><span>, an open-world benchmark with no explicit goal</span></h3>
@@ -328,25 +343,29 @@
         <h3><b>Non-line-of-sight recognition and reconstruction</b> <span>with full-waveform LiDAR</span></h3>
         <p>Conventional LiDAR keeps only a few discrete returns per pulse, while full-waveform LiDAR records the whole echo. This keeps the weak reflection from glass, separates the glass return from what lies behind it, and lets us tell the ghost points caused by reflection apart from real objects. We use the glass and these ghosts to recognize and reconstruct objects that are out of direct view and seen only through the reflection.</p>
       </div>
+      </div>
     </div>
   </section>
 
-  <section aria-labelledby="awards">
-    <div class="col">
-      <h2 id="awards" class="rv">Awards</h2>
-      <ul class="plain">
+  <section class="split" aria-labelledby="awards">
+    <div class="grid">
+      <h2 id="awards">Awards</h2>
+      <div class="content">
+        <ul class="plain">
         <li class="rv"><span class="what"><b>Yamaoka Kenichi Memorial Scholarship</b><span>, Keio University</span></span><span class="date">Jul 2026</span></li>
         <li class="rv"><span class="what"><b>Monbukagakusho Honors Scholarship (JASSO)</b><span>, Keio University</span></span><span class="date">Apr 2026</span></li>
         <li class="rv"><span class="what"><b>UCD Scholarship</b><span>, University College Dublin</span></span><span class="date">Oct 2024</span></li>
         <li class="rv"><span class="what"><b>Outstanding Intern</b><span>, Automotive Research Institute of Tsinghua University</span></span><span class="date">Sep 2023</span></li>
-      </ul>
+        </ul>
+      </div>
     </div>
   </section>
 
-  <section aria-labelledby="thoughts">
-    <div class="col">
-      <h2 id="thoughts" class="rv">Thoughts</h2>
-      <ul class="toc">
+  <section class="split" aria-labelledby="thoughts">
+    <div class="grid">
+      <h2 id="thoughts">Thoughts</h2>
+      <div class="content">
+        <ul class="toc">
         <li class="rv"><a href="#/thoughts/from-cars-to-cv-to-nlp"><span class="tt">From cars to CV to NLP</span><span class="ts">On how vision became an input to language</span></a></li>
         <li class="rv"><a href="#/thoughts/why-evaluate-intelligence"><span class="tt">Why evaluate intelligence</span><span class="ts">On a standard that keeps moving</span></a></li>
         <li class="rv"><a href="#/thoughts/between-philosophy-and-measurement"><span class="tt">Between philosophy and measurement</span><span class="ts">On the limits of intelligence evaluation</span></a></li>
@@ -355,13 +374,14 @@
         <li class="rv"><a href="#/thoughts/only-electricity"><span class="tt">Only electricity</span><span class="ts">On spontaneous creation and control</span></a></li>
         <li class="rv"><a href="#/thoughts/past-a-certain-point"><span class="tt">Past a certain point</span><span class="ts">On models that learn to hide</span></a></li>
         <li class="rv"><a href="#/thoughts/back-to-the-priors"><span class="tt">Back to the priors</span><span class="ts">On human cognition and the origins of intelligence</span></a></li>
-      </ul>
-      <p class="coda rv">These questions may have no end, and they sit closer to philosophy than to computer science. I write them down here so that I can get back to building.</p>
+        </ul>
+        <p class="coda rv">These questions may have no end, and they sit closer to philosophy than to computer science. I write them down here so that I can get back to building.</p>
+      </div>
     </div>
   </section>
 </main>
 
-<footer><div class="col">Updated December 2026. <a href="/classic/">Classic version</a></div></footer>
+<footer><div class="grid"><p>Updated December 2026. <a href="/classic/">Classic version</a></p></div></footer>
 </div>
 
   <article class="essay" id="essay-from-cars-to-cv-to-nlp" hidden>
