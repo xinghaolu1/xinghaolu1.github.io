@@ -16,6 +16,7 @@
 <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <style>
   :root {
+    --edge: clamp(20px, 3.2vw, 56px);
     --bg: #fbfbfd; --ink: #1d1d1f; --body: #2c2c2e; --dim: #6e6e73; --faint: #d2d2d7; --link: #0066cc;
     --eval: #4A5588; --eff: #4F837D; --cv: #9C7F4A;
     --name-a: #1d1d1f; --name-b: #3a3a3c; --name-c: #8e8e93; --glow: rgba(0,102,204,.035);
@@ -48,7 +49,7 @@
           border-bottom: 1px solid color-mix(in srgb, var(--ink) 8%, transparent);
           transform: translateY(-100%); transition: transform .5s cubic-bezier(.2,.7,.2,1); }
   .gnav.on { transform: none; }
-  .gnav .wide { height: 100%; display: flex; align-items: center; justify-content: space-between; }
+  .gnav .bar { height: 100%; display: flex; align-items: center; justify-content: space-between; padding: 0 var(--edge); }
   .gnav .mark { color: var(--ink); font-weight: 600; font-size: 15px; white-space: nowrap; }
   .gnav nav { display: flex; gap: 32px; font-size: 12.5px; white-space: nowrap; }
   .gnav nav a { color: var(--ink); opacity: .72; transition: opacity .2s; }
@@ -66,7 +67,7 @@
   .theme svg { width: 16px; height: 16px; }
   .theme .sun { display: none; }
   .is-dark .theme .sun { display: block; } .is-dark .theme .moon { display: none; }
-  .gnav .wide { gap: 28px; }
+  .gnav .bar { gap: 28px; }
   .gnav nav { margin-left: auto; }
   .tools { display: flex; align-items: center; gap: 10px; }
   .menu-btn { position: relative; width: 30px; height: 30px; border-radius: 50%;
@@ -93,8 +94,8 @@
   .sheet .small { font-size: 17px; font-weight: 500; color: var(--dim); margin-top: 18px; }
   .menu-open { overflow: hidden; }
   .hero { position: relative; min-height: 86svh; display: flex; align-items: flex-end; padding: 120px 0 18svh; overflow: hidden; }
-  .hero-in { width: 100%; }
-  .cue { position: absolute; bottom: 30px; left: max(20px, calc((100vw - 1120px) / 2 + 20px)); width: 36px; height: 36px; z-index: 1;
+  .hero-in { width: 100%; padding: 0 var(--edge); }
+  .cue { position: absolute; bottom: 30px; left: calc(var(--edge) - 8px); width: 36px; height: 36px; z-index: 1;
          display: grid; place-items: center; color: var(--dim); opacity: 0; }
   .cue svg { width: 20px; height: 20px; }
   .cue:hover { color: var(--ink); text-decoration: none; }
@@ -207,6 +208,7 @@
   @media (max-width: 760px) {
     body { font-size: 16px; }
     .col, .wide, .read { padding: 0 22px; }
+    :root { --edge: 22px; }
     .gnav nav { display: none; } .gnav .mark { font-size: 15px; } .tools { margin-left: auto; } .menu-btn { display: grid; }
     .intro-row { grid-template-columns: 1fr; gap: 24px; }
     .portrait { width: 62%; max-width: 240px; grid-row: 1; margin-top: 0; }
@@ -232,7 +234,7 @@
   <a class="small" href="mailto:xinghao.lu@keio.jp" style="--k:6">Email</a>
 </div>
 <header class="gnav">
-  <div class="wide">
+  <div class="bar">
     <a class="mark" href="#top">Xinghao Lu</a>
     <nav aria-label="Site">
       <a href="#pubs">Publications</a>
@@ -253,7 +255,7 @@
 
 <div id="home">
 <div class="hero" id="top">
-  <div class="wide hero-in"><h1 class="name">Xinghao Lu</h1></div>
+  <div class="hero-in"><h1 class="name">Xinghao Lu</h1></div>
   <a class="cue" href="#about" aria-label="Scroll to About"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5l6 6 6-6"/></svg></a>
 </div>
 
